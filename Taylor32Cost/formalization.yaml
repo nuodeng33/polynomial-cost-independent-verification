@@ -31,7 +31,8 @@ sources:
     type: "problem statement"
     relationship: "background"
 related_formalizations:
-  - id: "https://github.com/nuodeng33/open-math-lean-studies"
+  - relationship: "Port and self-contained packaging of the full published proof closure"
+    id: "https://github.com/nuodeng33/open-math-lean-studies"
     revision: "f9a29f6b804ae5a03f105dfb6c8f448d879fd647"
 status:
   scope: "A real six-product construction and five-product impossibility for the specified Taylor polynomial. Numerical stability and runtime performance have not been verified."
