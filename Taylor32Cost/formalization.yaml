@@ -1,0 +1,54 @@
+version: "v0.4"
+project:
+  name: "Optimal six-product real evaluation of the degree-32 exponential Taylor polynomial"
+  description: >-
+    A real six-product construction and five-product impossibility for the specified Taylor polynomial. Numerical stability and runtime performance have not been verified.
+    Products are gates between register polynomials. Real scalar linear combinations
+    are free, and the initial registers span 1 and X.
+  authors:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  responsible_maintainers:
+    - name: "Minrui Xu"
+      orcid: "0009-0004-9123-7093"
+  license: "Apache-2.0"
+repository:
+  role: "substantive-development"
+classification:
+  arxiv: ["math.NA", "cs.CC"]
+  msc2020: ["65F60", "68Q25", "03B35"]
+sources:
+  - title: "Completed polynomial multiplication-cost formalization"
+    authors: ["Minrui Xu"]
+    id: "https://github.com/nuodeng33/open-math-lean-studies/tree/f9a29f6b804ae5a03f105dfb6c8f448d879fd647"
+    type: "formalization"
+    relationship: "adapts"
+    note: >-
+      This repository contains the complete published proof dependency closure,
+      repackaged for independent verification. No first-discovery claim is made.
+  - title: "OpenProblemsInNLA MF-25"
+    id: "https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/matrix-functions-and-stability/MF-25"
+    type: "problem statement"
+    relationship: "background"
+related_formalizations:
+  - id: "https://github.com/nuodeng33/open-math-lean-studies"
+    revision: "f9a29f6b804ae5a03f105dfb6c8f448d879fd647"
+status:
+  scope: "A real six-product construction and five-product impossibility for the specified Taylor polynomial. Numerical stability and runtime performance have not been verified."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "Codex"
+      tool_setup: "Lean, pinned mathlib, exact arithmetic certificates"
+  notes: "AI-assisted proof development and packaging under human direction."
+fidelity:
+  divergences: "A real six-product construction and five-product impossibility for the specified Taylor polynomial. Numerical stability and runtime performance have not been verified."
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Human author reported understanding part of the work.
+    Independent platform verification is requested and is not claimed complete.

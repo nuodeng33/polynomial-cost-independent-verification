@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MultiplicationBudget.minimal_cost_degree_thirty"
+  ],
+  "definition_names": [
+    "MultiplicationBudget.Space",
+    "MultiplicationBudget.inputs"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

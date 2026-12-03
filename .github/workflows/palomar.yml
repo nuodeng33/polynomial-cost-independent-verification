@@ -1,0 +1,25 @@
+name: Palomar complete preflight
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  proof0:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: proofcheck00
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"Degree30Result","comparator_config_path":"Degree30Result/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  proof1:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: proofcheck01
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"Taylor32Cost","comparator_config_path":"Taylor32Cost/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

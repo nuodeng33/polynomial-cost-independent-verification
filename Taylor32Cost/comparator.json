@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MultiplicationBudget.Taylor32.exact_cost"
+  ],
+  "definition_names": [
+    "MultiplicationBudget.Space",
+    "MultiplicationBudget.inputs",
+    "MultiplicationBudget.Taylor32.expPoly"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
