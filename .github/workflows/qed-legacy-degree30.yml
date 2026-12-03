@@ -1,0 +1,32 @@
+name: QED compatible degree-30 proof
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  complete-proof:
+    if: github.ref == 'refs/heads/codex/qed-legacy-degree30'
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: QEDLegacyDegree30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          use-mathlib-cache: false
+          lake-package-directory: QEDLegacyDegree30
+      - name: Fetch pinned imports
+        run: |
+          imports=$(awk '/^import / {print $2}' Solution.lean)
+          lake exe cache get $imports
+      - name: Check complete proof and audit axioms
+        run: |
+          set -o pipefail
+          lake build Solution | tee complete-proof.log
+          if grep -E 'sorryAx|Lean.ofReduceBool|uses .sorry.' complete-proof.log; then
+            exit 1
+          fi
