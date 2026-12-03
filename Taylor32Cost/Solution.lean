@@ -616,6 +616,9 @@ open Filter Topology
 open scoped BigOperators
 abbrev R33 := Fin 33 → ℝ
 
+attribute [local instance 1001] NormedAddCommGroup.toAddCommGroup AddCommGroup.toAddCommMonoid
+attribute [local instance 1001] NormedSpace.toModule
+
 /-- A scalar function with its verified strict derivative at the zero offset. -/
 structure Germ where
   f : R33 → ℝ
