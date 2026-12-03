@@ -1,6 +1,6 @@
 # Polynomial evaluation cost verification
 
-Complete source packages for two independent checks by Minrui Xu (ORCID 0009-0004-9123-7093). Each subdirectory is a separate Lean project and Comparator submission.
+Complete source packages for two independent checks by Minrui Xu (ORCID 0009-0004-9123-7093). `Degree30Result` and `Taylor32Cost` are separate Lean projects and Comparator submissions. This compatibility branch additionally carries `QEDLegacyDegree30`, an isolated Lean 4.24 project for QED.bot. Palomar submissions use their fixed modern-toolchain snapshots.
 
 Only completed results and their necessary proof certificates are included. MF-25 remains open.
 
