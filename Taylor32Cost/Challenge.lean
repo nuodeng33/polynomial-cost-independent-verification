@@ -6,8 +6,9 @@ public import Mathlib.RingTheory.Polynomial.Basic
 noncomputable section
 namespace MultiplicationBudget
 open Polynomial
-abbrev Space (K : Type*) [Field K] := Submodule K K[X]
-inductive Computes {K : Type*} [Field K] : Space K → ℕ → K[X] → Prop where
+universe u_2
+abbrev Space (K : Type u_2) [Field K] := Submodule K K[X]
+inductive Computes {K : Type u_2} [Field K] : Space K → ℕ → K[X] → Prop where
   | finish {V p} (hp : p ∈ V) : Computes V 0 p
   | gate {V n p f g} (hf : f ∈ V) (hg : g ∈ V)
       (rest : Computes (V ⊔ Submodule.span K {f * g}) n p) : Computes V (n + 1) p
