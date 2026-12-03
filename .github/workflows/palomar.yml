@@ -1,5 +1,5 @@
 name: Palomar complete preflight
-on: [push, workflow_dispatch]
+on: [workflow_dispatch]
 permissions:
   contents: read
 jobs:
