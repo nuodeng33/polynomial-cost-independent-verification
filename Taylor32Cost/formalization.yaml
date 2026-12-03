@@ -36,6 +36,12 @@ sources:
     type: "article"
     relationship: "background"
     note: "SIAM Journal on Applied Algebra and Geometry 10(3), 549–581 (2026). Earlier complex Taylor construction and the polynomial-evaluation framework."
+  - title: "Six real products for the degree-32 Taylor polynomial of the exponential"
+    authors: ["Minrui Xu"]
+    id: "https://doi.org/10.5281/zenodo.24690907"
+    type: "preprint"
+    relationship: "formalizes"
+    note: "The compared exact-cost theorem is stated in this already public preprint. This package adapts and verifies the full prior formalization."
 related_formalizations:
   - relationship: "Port and self-contained packaging of the full published proof closure"
     id: "https://github.com/nuodeng33/open-math-lean-studies"
@@ -59,3 +65,7 @@ review:
   notes: >-
     Human author reported understanding part of the work.
     Independent platform verification is requested and is not claimed complete.
+
+contribution_classification:
+  verification_package: "FORMALIZATION"
+  proof_origin: "Adaptation of the cited public Lean formalization"

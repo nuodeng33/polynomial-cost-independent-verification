@@ -619,6 +619,10 @@ abbrev R33 := Fin 33 → ℝ
 attribute [local instance 1001] NormedAddCommGroup.toAddCommGroup AddCommGroup.toAddCommMonoid
 attribute [local instance 1001] NormedSpace.toModule
 
+local instance (priority := 2000) : Module ℝ ℝ := RCLike.toInnerProductSpaceReal.toModule
+local instance (priority := 2000) : TopologicalSpace R33 :=
+  (inferInstance : PseudoMetricSpace R33).toUniformSpace.toTopologicalSpace
+
 /-- A scalar function with its verified strict derivative at the zero offset. -/
 structure Germ where
   f : R33 → ℝ
@@ -648,7 +652,7 @@ theorem inputD_single (i : Fin 34) (j : Fin 33) :
 set_option backward.isDefEq.respectTransparency false in
 def pGerm (i : Fin 34) : Germ :=
   ⟨fun z => point i + inputD i z, inputD i, by
-    simpa only [zero_add] using (hasStrictFDerivAt_const (x := (0 : R33)) ((point i : ℕ) : ℝ)).add
+    exact HasStrictFDerivAt.const_add ((point i : ℕ) : ℝ)
       (inputD i).hasStrictFDerivAt⟩
 
 def readJet (j : Fin 33) (f : Germ) : Jet ℝ := ⟨f.f 0,f.diff (Pi.single j 1)⟩
@@ -803,7 +807,7 @@ theorem inp_single (i : Fin 35) (j : Fin 33) :
 
 set_option backward.isDefEq.respectTransparency false in
 def gp (i : Fin 35) : Germ := ⟨fun z=>origin i+inp i z,inp i, by
-  simpa only [zero_add] using (hasStrictFDerivAt_const (x :=(0:R33)) ((origin i:ℕ):ℝ)).add
+  exact HasStrictFDerivAt.const_add ((origin i : ℕ) : ℝ)
     (inp i).hasStrictFDerivAt⟩
 
 def out (s : Shape) (i : Fin 33) : Germ := wire s gp (cst i.val)
@@ -1309,6 +1313,8 @@ structure Jet (n : ℕ) where
 
 namespace Jet
 instance : Zero (Jet n) := ⟨⟨0,fun _=>0⟩⟩
+
+@[simp] theorem zero_slope (n : ℕ) (j : Fin n) : (0 : Jet n).slope j = 0 := rfl
 instance : One (Jet n) := ⟨⟨1,fun _=>0⟩⟩
 instance : Add (Jet n) := ⟨fun a b=>⟨a.val+b.val, fun j=>a.slope j + b.slope j⟩⟩
 instance : Neg (Jet n) := ⟨fun a=>⟨-a.val,fun j=> -(a.slope j)⟩⟩
@@ -1413,7 +1419,8 @@ theorem exists_root_of_bounds {n : ℕ} (F : Vec n → Vec n) (y : Vec n)
       _ ≤ K * dist x 0 + a := add_le_add (L x 0 ((mem _).mp hx) h0) H0
       _ ≤ K * r + a := by
         rw [dist_zero_right]
-        exact add_le_add_right (mul_le_mul_of_nonneg_left ((mem _).mp hx) K.coe_nonneg) _
+        have hmul := mul_le_mul_of_nonneg_left ((mem _).mp hx) K.coe_nonneg
+        linarith
       _ ≤ r := by linarith
   have contraction : ContractingWith K (maps.restrict H ball ball) :=
     ⟨hk, LipschitzWith.of_dist_le_mul fun x z => L x z ((mem _).mp x.property) ((mem _).mp z.property)⟩
@@ -2843,9 +2850,9 @@ theorem path_normal (p : ℝ[X]) (lc : p.coeff 32≠0) (κ t : ℝ) :
       simp [Nat.choose_eq_zero_of_lt (show i<j by have := Finset.mem_range.mp h; omega)])]
     simp [Nat.choose_eq_zero_of_lt (show 3<j by omega)]
   · rw [path_coeff,Finset.sum_range_succ,Finset.sum_range_succ,low 32 (by decide)]
-    norm_num [lc]
+    norm_num [lc, Nat.choose_eq_zero_of_lt (by decide : (3 : ℕ) < 32)]
   · rw [path_coeff,Finset.sum_range_succ,Finset.sum_range_succ,low 31 (by decide)]
-    norm_num [shift,lc]
+    norm_num [shift,lc, Nat.choose_eq_zero_of_lt (by decide : (3 : ℕ) < 31)]
     field_simp; ring
 
 theorem at_zero (p : ℝ[X]) (lc : p.coeff 32≠0) (κ : ℝ) : path p κ 0=anchor κ := by
@@ -3049,7 +3056,8 @@ theorem large_cubic_explicit {κ ε : ℝ} (hk : κ≠0) (hε : 0<ε)
   let f (j : Fin 32) := if j.val=3 then (0:ℝ) else |p.coeff j/p.coeff 32| / ε
   have upper : f i ≤ Finset.univ.sup' Finset.univ_nonempty f := Finset.le_sup' _ (Finset.mem_univ i)
   apply (div_le_iff₀' hε).mp
-  exact (by simpa only [f,if_neg hi] using upper.trans (le_max_right 1 _))
+  have hUpper : f i ≤ scaleFor p ε := upper.trans (le_max_right 1 _)
+  simpa only [f,if_neg hi] using hUpper
 
 #print axioms large_cubic_explicit
 #print axioms large_cubic_bound_of_cube
@@ -3419,6 +3427,7 @@ theorem include_product {bs : List K[X]} {u v : K[X]} {i j : ℕ}
   have h2 : (a*d) • factor bs j ys ∈ S := S.smul_mem _ (tail_le w bs (factor_mem bs j hj ys))
   have h3 : (b*c) • factor bs i xs ∈ S := S.smul_mem _ (tail_le w bs (factor_mem bs i hi xs))
   have h4 : (b*d) • w ∈ S := S.smul_mem _ (head_mem w bs)
+  change u * v ∈ S
   convert S.add_mem (S.add_mem (S.add_mem h1 h2) h3) h4 using 1
   dsimp [w]
   rw [hu,hv]

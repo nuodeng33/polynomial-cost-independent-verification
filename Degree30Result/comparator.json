@@ -4,10 +4,7 @@
   "theorem_names": [
     "MultiplicationBudget.minimal_cost_degree_thirty"
   ],
-  "definition_names": [
-    "MultiplicationBudget.Space",
-    "MultiplicationBudget.inputs"
-  ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Classical.choice",

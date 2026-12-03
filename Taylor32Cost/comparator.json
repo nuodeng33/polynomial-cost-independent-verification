@@ -4,11 +4,7 @@
   "theorem_names": [
     "MultiplicationBudget.Taylor32.exact_cost"
   ],
-  "definition_names": [
-    "MultiplicationBudget.Space",
-    "MultiplicationBudget.inputs",
-    "MultiplicationBudget.Taylor32.expPoly"
-  ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Classical.choice",
