@@ -5,6 +5,10 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.RingTheory.Polynomial.Basic
 public import Mathlib.Tactic
+public import Mathlib.Analysis.Calculus.FDeriv.Const
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.Calculus.FDeriv.Pi
 public import Mathlib.Topology.MetricSpace.Contracting
 
 @[expose] public section
@@ -63,7 +67,7 @@ theorem Mem.neg {a : I} {x : ℝ} (hx : a.Mem x) : (-a).Mem (-x) := by
   push_cast; rw [mul_neg]
   exact ⟨neg_le_neg hx.2, neg_le_neg hx.1⟩
 
-private theorem corner_lower {a b c d x y L : ℝ}
+theorem corner_lower {a b c d x y L : ℝ}
     (hax:a≤x) (hxb:x≤b) (hcy:c≤y) (hyd:y≤d)
     (h1:L≤a*c) (h2:L≤a*d) (h3:L≤b*c) (h4:L≤b*d) : L≤x*y := by
   by_cases hy : 0 ≤ y
@@ -76,7 +80,7 @@ private theorem corner_lower {a b c d x y L : ℝ}
     · exact h3.trans (mul_le_mul_of_nonneg_left hcy hb)
     · exact h4.trans (mul_le_mul_of_nonpos_left hyd (le_of_not_ge hb))
 
-private theorem corner_upper {a b c d x y U : ℝ}
+theorem corner_upper {a b c d x y U : ℝ}
     (hax:a≤x) (hxb:x≤b) (hcy:c≤y) (hyd:y≤d)
     (h1:a*c≤U) (h2:a*d≤U) (h3:b*c≤U) (h4:b*d≤U) : x*y≤U := by
   have nh := corner_lower (neg_le_neg hxb) (neg_le_neg hax) hcy hyd
@@ -349,7 +353,7 @@ section
 variable {A B : Type*} [Zero A] [One A] [Add A] [Mul A] [Zero B] [One B] [Add B] [Mul B]
 variable (P : A → B → Prop)
 
-private theorem padd_rel
+theorem padd_rel
     (add : ∀ ⦃a b c d⦄, P a b → P c d → P (a+c) (b+d))
     {x x' y y'} (hx : List.Forall₂ P x x') (hy : List.Forall₂ P y y') :
     List.Forall₂ P (padd x y) (padd x' y') := by
@@ -360,14 +364,14 @@ private theorem padd_rel
     | nil => exact .cons h hs
     | cons v vs => exact .cons (add h v) (ih vs)
 
-private theorem pscale_rel (mul : ∀ ⦃a b c d⦄, P a b → P c d → P (a*c) (b*d))
+theorem pscale_rel (mul : ∀ ⦃a b c d⦄, P a b → P c d → P (a*c) (b*d))
     {x x' a b} (h : P a b) (hx : List.Forall₂ P x x') :
     List.Forall₂ P (pscale a x) (pscale b x') := by
   induction hx with
   | nil => exact .nil
   | cons hv _ ih => exact .cons (mul h hv) ih
 
-private theorem pmul_rel (zero : P 0 0)
+theorem pmul_rel (zero : P 0 0)
     (add : ∀ ⦃a b c d⦄, P a b → P c d → P (a+c) (b+d))
     (mul : ∀ ⦃a b c d⦄, P a b → P c d → P (a*c) (b*d))
     {x x' y y'} (hx : List.Forall₂ P x x') (hy : List.Forall₂ P y y') :
@@ -376,7 +380,7 @@ private theorem pmul_rel (zero : P 0 0)
   | nil => exact .nil
   | cons h _ ih => exact padd_rel P add (pscale_rel P mul h hy) (.cons zero ih)
 
-private theorem getD_rel (zero : P 0 0) {a b} (h : List.Forall₂ P a b) (n : ℕ) :
+theorem getD_rel (zero : P 0 0) {a b} (h : List.Forall₂ P a b) (n : ℕ) :
     P (a[n]?.getD 0) (b[n]?.getD 0) := by
   induction h generalizing n with
   | nil => simpa using zero
@@ -493,14 +497,14 @@ inductive Computes {K : Type*} [Field K] : Space K → ℕ → K[X] → Prop whe
   | gate {V n p f g} (hf : f ∈ V) (hg : g ∈ V)
       (rest : Computes (V ⊔ Submodule.span K {f * g}) n p) : Computes V (n + 1) p
 
-private theorem split_gate {V : Space K} {u y : K[X]}
+theorem split_gate {V : Space K} {u y : K[X]}
     (h : y ∈ V ⊔ Submodule.span K {u}) :
     ∃ v ∈ V, ∃ c : K, y = v + c • u := by
   obtain ⟨v, hv, w, hw, rfl⟩ := Submodule.mem_sup.mp h
   obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp hw
   exact ⟨v, hv, c, rfl⟩
 
-private theorem gate_bound {V : Space K} {f g : K[X]} {B : ℕ}
+theorem gate_bound {V : Space K} {f g : K[X]} {B : ℕ}
     (h : ∀ p ∈ V, p.natDegree ≤ B) (hf : f ∈ V) (hg : g ∈ V) :
     ∀ p ∈ V ⊔ Submodule.span K {f*g}, p.natDegree ≤ 2*B := by
   intro p hp
@@ -513,7 +517,7 @@ private theorem gate_bound {V : Space K} {f g : K[X]} {B : ℕ}
   have := h v hv
   omega
 
-private theorem computes_bound {V : Space K} {n : ℕ} {p : K[X]} (h : Computes V n p)
+theorem computes_bound {V : Space K} {n : ℕ} {p : K[X]} (h : Computes V n p)
     (B : ℕ) (hb : ∀ v ∈ V, v.natDegree ≤ B) : p.natDegree ≤ 2^n * B := by
   induction h generalizing B with
   | finish hp => simpa using hb _ hp
@@ -521,15 +525,15 @@ private theorem computes_bound {V : Space K} {n : ℕ} {p : K[X]} (h : Computes 
     have hd := ih (2*B) (gate_bound hb hf hg)
     simpa only [pow_succ, Nat.mul_assoc] using hd
 
-private def prev (s : Finset ℕ) (a : ℕ) : ℕ :=
+def prev (s : Finset ℕ) (a : ℕ) : ℕ :=
   (s.filter (· < a)).sup id
 
-private theorem le_prev {s : Finset ℕ} {i a : ℕ} (hi : i ∈ s) (hlt : i < a) :
+theorem le_prev {s : Finset ℕ} {i a : ℕ} (hi : i ∈ s) (hlt : i < a) :
     i ≤ prev s a := Finset.le_sup (f := id) (Finset.mem_filter.mpr ⟨hi,hlt⟩)
 
 /-- Eliminate the leading coefficient of one polynomial by another of the
 same positive degree. The remainder is still in the same available space. -/
-private theorem cancel_lead {V : Space K} {s : Finset ℕ} (cover : ∀ p ∈ V, p.natDegree ∈ s)
+theorem cancel_lead {V : Space K} {s : Finset ℕ} (cover : ∀ p ∈ V, p.natDegree ∈ s)
     {f g : K[X]} (hf : f ∈ V) (hg : g ∈ V) (hd : f.natDegree = g.natDegree)
     (hpos : 0 < f.natDegree) :
     ∃ c : K, ∃ u : K[X], u.natDegree ≤ prev s f.natDegree ∧ f = c • g + u := by
@@ -551,17 +555,17 @@ private theorem cancel_lead {V : Space K} {s : Finset ℕ} (cover : ∀ p ∈ V,
   apply (natDegree_lt_iff_degree_lt e).mpr
   simpa only [degree_eq_natDegree f0] using hlt
 
-private def extend (s : Finset ℕ) (hist : Finset (ℕ × ℕ)) (a b : ℕ) : Finset ℕ :=
+def extend (s : Finset ℕ) (hist : Finset (ℕ × ℕ)) (a b : ℕ) : Finset ℕ :=
   if a = 0 ∨ b = 0 then s
   else if (a,b) ∈ hist then
     s ∪ Finset.range (max (prev s a + b) (a + prev s b) + 1)
   else if a + b ∈ s then s ∪ Finset.range (a + b + 1)
   else insert (a+b) s
 
-private def HValid (V : Space K) (hist : Finset (ℕ × ℕ)) :=
+def HValid (V : Space K) (hist : Finset (ℕ × ℕ)) :=
   ∀ ab ∈ hist, ∃ f ∈ V, ∃ g ∈ V, f.natDegree = ab.1 ∧ g.natDegree = ab.2 ∧ f*g ∈ V
 
-private theorem append_valid {V : Space K} {history : Finset (ℕ × ℕ)}
+theorem append_valid {V : Space K} {history : Finset (ℕ × ℕ)}
     (h : HValid V history) {f g : K[X]} (hf : f ∈ V) (hg : g ∈ V) :
     HValid (V ⊔ Submodule.span K {f*g}) (insert (f.natDegree,g.natDegree) history) := by
   intro ab hab
@@ -572,7 +576,7 @@ private theorem append_valid {V : Space K} {history : Finset (ℕ × ℕ)}
   · obtain ⟨u,hu,v,hv,h1,h2,h3⟩ := h ab hold
     exact ⟨u,lift hu,v,lift hv,h1,h2,lift h3⟩
 
-private theorem covered_small_add {V : Space K} {s : Finset ℕ}
+theorem covered_small_add {V : Space K} {s : Finset ℕ}
     (cover : ∀ p ∈ V, p.natDegree ∈ s) {k : ℕ} {v w : K[X]}
     (hv : v ∈ V) (hw : w.natDegree ≤ k) :
     (v+w).natDegree ∈ s ∪ Finset.range (k+1) := by
@@ -581,7 +585,7 @@ private theorem covered_small_add {V : Space K} {s : Finset ℕ}
   · apply Finset.mem_union_right
     exact Finset.mem_range.mpr (by have := natDegree_add_le v w; omega)
 
-private theorem step_cover {V : Space K} {s : Finset ℕ} {H : Finset (ℕ × ℕ)}
+theorem step_cover {V : Space K} {s : Finset ℕ} {H : Finset (ℕ × ℕ)}
     (cover : ∀ p ∈ V, p.natDegree ∈ s) (old : HValid V H)
     {f g : K[X]} (hf : f ∈ V) (hg : g ∈ V) :
     ∀ p ∈ V ⊔ Submodule.span K {f*g}, p.natDegree ∈ extend s H f.natDegree g.natDegree := by
@@ -611,7 +615,7 @@ private theorem step_cover {V : Space K} {s : Finset ℕ} {H : Finset (ℕ × �
         (f.natDegree + prev s g.natDegree) := by
       dsimp only [err]
       apply (natDegree_add_le ..).trans
-      exact max_le_max (natDegree_mul_le.trans (add_le_add_right hu _))
+      exact max_le_max (natDegree_mul_le.trans (by omega))
         (natDegree_mul_le.trans (add_le_add ((natDegree_smul_le a F).trans df.le) hw))
     have eq : v + c • (f*g) = (v + (c*(a*b)) • (F*G)) + c • err := by
       dsimp [err]
@@ -639,7 +643,7 @@ private theorem step_cover {V : Space K} {s : Finset ℕ} {H : Finset (ℕ × �
 def allowedSix (d : ℕ) : Prop := d ≤ 28 ∨ d ∈ ([30,32,33,34,36,40,48,64] : List ℕ)
 instance (d : ℕ) : Decidable (allowedSix d) := by unfold allowedSix; infer_instance
 
-private def safe (n : ℕ) (s : Finset ℕ) (hist : Finset (ℕ × ℕ)) : Bool :=
+def safe (n : ℕ) (s : Finset ℕ) (hist : Finset (ℕ × ℕ)) : Bool :=
   match n with
   | 0 => decide (∀ a ∈ s, allowedSix a)
   | n+1 =>
@@ -647,7 +651,7 @@ private def safe (n : ℕ) (s : Finset ℕ) (hist : Finset (ℕ × ℕ)) : Bool 
     else decide (∀ a ∈ s, ∀ b ∈ s,
       safe n (extend s hist a b) (insert (a,b) hist) = true)
 
-private theorem safe_sound {V : Space K} {n : ℕ} {p : K[X]} (prog : Computes V n p)
+theorem safe_sound {V : Space K} {n : ℕ} {p : K[X]} (prog : Computes V n p)
     (s : Finset ℕ) (hist : Finset (ℕ×ℕ))
     (cover : ∀ v ∈ V, v.natDegree ∈ s) (old : HValid V hist)
     (checked : safe n s hist = true) : allowedSix p.natDegree := by
@@ -842,7 +846,7 @@ theorem read_coeff (a : List ℝ) (i : ℕ) : (readPoly a).coeff i = a[i]?.getD 
   | nil => simp [readPoly]
   | cons a l ih => cases i <;> simp [readPoly, coeff_X_mul, ih]
 
-private theorem useProduct {V : Space ℝ} {a b p : ℝ[X]} {n : ℕ}
+theorem useProduct {V : Space ℝ} {a b p : ℝ[X]} {n : ℕ}
     (ha : a ∈ V) (hb : b ∈ V)
     (after : ∀ W : Space ℝ, V ≤ W → a*b ∈ W → Computes W n p) :
     Computes V (n+1) p :=
@@ -915,7 +919,7 @@ theorem chart_computes (p : Fin 35 → ℝ) : Computes (inputs ℝ) 6 (readPoly 
   have mem6_6 : q20 ∈ W6 := inc6 held5
   exact .finish (by avail)
 
-private theorem padd_length (a b : List ℝ) : (padd a b).length = max a.length b.length := by
+theorem padd_length (a b : List ℝ) : (padd a b).length = max a.length b.length := by
   induction a generalizing b with
   | nil => simp [padd]
   | cons a l ih =>
@@ -923,11 +927,11 @@ private theorem padd_length (a b : List ℝ) : (padd a b).length = max a.length 
     | nil => simp [padd]
     | cons b t => simp [padd, ih]
 
-private def conLen : ℕ → ℕ → ℕ
+def conLen : ℕ → ℕ → ℕ
   | 0, _ => 0
   | a+1, b => max b (conLen a b + 1)
 
-private theorem pmul_length (a b : List ℝ) : (pmul a b).length = conLen a.length b.length := by
+theorem pmul_length (a b : List ℝ) : (pmul a b).length = conLen a.length b.length := by
   induction a with
   | nil => rfl
   | cons a l ih => simp [pmul, padd_length, pscale, ih, conLen]
@@ -1072,7 +1076,7 @@ noncomputable def lin (r : RM n) : V n →ₗ[ℝ] V n := r.mulVecLin
 theorem lin_apply (R : RM n) (v : V n) (i : Fin n) :
     lin R v i = dotR (R i) v := rfl
 
-private theorem sumI_mem : ∀ {n : ℕ} (a : Fin n → I) (b : V n),
+theorem sumI_mem : ∀ {n : ℕ} (a : Fin n → I) (b : V n),
     (∀ j, (a j).Mem (b j)) →
       ((List.ofFn a).foldr (·+·) 0).Mem (∑ j, b j) := by
   intro n
@@ -2098,8 +2102,8 @@ end MatrixCertificates.Dyadic
 namespace MultiplicationBudget.Degree30
 open MatrixCertificates.Dyadic
 
-private def residual (i : Fin 31) : I := fc i + -(if i=30 then 1 else 0)
-private noncomputable def Rreal (i j : Fin 31) : ℝ := (rnum i j : ℝ) / (scale : ℝ)
+def residual (i : Fin 31) : I := fc i + -(if i=30 then 1 else 0)
+noncomputable def Rreal (i j : Fin 31) : ℝ := (rnum i j : ℝ) / (scale : ℝ)
 
 theorem all_near_of_checks
     (hcenter : ∀ i, chart cp i = fc i)
