@@ -854,8 +854,6 @@ theorem useProduct {V : Space ℝ} {a b p : ℝ[X]} {n : ℕ}
   .gate ha hb (after _ le_sup_left (Submodule.mem_sup_right
     (Submodule.subset_span (Set.mem_singleton _))))
 
-local macro "avail" : tactic => `(tactic|
-  repeat' first | assumption | apply Submodule.add_mem | apply Submodule.smul_mem)
 
 set_option maxHeartbeats 500000 in
 set_option maxRecDepth 4000 in
@@ -873,25 +871,25 @@ theorem chart_computes (p : Fin 35 → ℝ) : Computes (inputs ℝ) 6 (readPoly 
   rw [output]
   have mem0_0 : (1 : ℝ[X]) ∈ inputs ℝ := Submodule.subset_span (by simp)
   have mem0_1 : (X : ℝ[X]) ∈ inputs ℝ := Submodule.subset_span (by simp)
-  apply useProduct (a := (X : ℝ[X])) (b := (X : ℝ[X])) (by avail) (by avail)
+  apply useProduct (a := (X : ℝ[X])) (b := (X : ℝ[X])) (by (repeat' first | assumption | apply Submodule.add_mem | apply Submodule.smul_mem)) (by (repeat' first | assumption | apply Submodule.add_mem | apply Submodule.smul_mem))
   intro W1 inc1 held1
   change q2 ∈ W1 at held1
   have mem1_0 : (1 : ℝ[X]) ∈ W1 := inc1 mem0_0
   have mem1_1 : (X : ℝ[X]) ∈ W1 := inc1 mem0_1
-  apply useProduct (a := q2 + p 0 • (X : ℝ[X])) (b := q2 + p 1 • (X : ℝ[X])) (by avail) (by avail)
+  apply useProduct (a := q2 + p 0 • (X : ℝ[X])) (b := q2 + p 1 • (X : ℝ[X])) (by (repeat' first | assumption | apply Submodule.add_mem | apply Submodule.smul_mem)) (by (repeat' first | assumption | apply Submodule.add_mem | apply Submodule.smul_mem))
   intro W2 inc2 held2
   change q4 ∈ W2 at held2
   have mem2_0 : (1 : ℝ[X]) ∈ W2 := inc2 mem1_0
   have mem2_1 : (X : ℝ[X]) ∈ W2 := inc2 mem1_1
   have mem2_2 : q2 ∈ W2 := inc2 held1
-  apply useProduct (a := q4 + p 2 • (X : ℝ[X]) + p 3 • q2) (b := q4 + p 4 • (X : ℝ[X]) + p 5 • q2) (by avail) (by avail)
+  apply useProduct (a := q4 + p 2 • (X : ℝ[X]) + p 3 • q2) (b := q4 + p 4 • (X : ℝ[X]) + p 5 • q2) (by (repeat' first | assumption | apply Submodule.add_mem | apply Submodule.smul_mem)) (by (repeat' first | assumption | apply Submodule.add_mem | apply Submodule.smul_mem))
   intro W3 inc3 held3
   change q8 ∈ W3 at held3
   have mem3_0 : (1 : ℝ[X]) ∈ W3 := inc3 mem2_0
   have mem3_1 : (X : ℝ[X]) ∈ W3 := inc3 mem2_1
   have mem3_2 : q2 ∈ W3 := inc3 mem2_2
   have mem3_3 : q4 ∈ W3 := inc3 held2
-  apply useProduct (a := q2 + p 6 • (X : ℝ[X])) (b := q8 + p 7 • (X : ℝ[X]) + p 8 • q2 + p 9 • q4) (by avail) (by avail)
+  apply useProduct (a := q2 + p 6 • (X : ℝ[X])) (b := q8 + p 7 • (X : ℝ[X]) + p 8 • q2 + p 9 • q4) (by (repeat' first | assumption | apply Submodule.add_mem | apply Submodule.smul_mem)) (by (repeat' first | assumption | apply Submodule.add_mem | apply Submodule.smul_mem))
   intro W4 inc4 held4
   change q10 ∈ W4 at held4
   have mem4_0 : (1 : ℝ[X]) ∈ W4 := inc4 mem3_0
@@ -899,7 +897,7 @@ theorem chart_computes (p : Fin 35 → ℝ) : Computes (inputs ℝ) 6 (readPoly 
   have mem4_2 : q2 ∈ W4 := inc4 mem3_2
   have mem4_3 : q4 ∈ W4 := inc4 mem3_3
   have mem4_4 : q8 ∈ W4 := inc4 held3
-  apply useProduct (a := q10 + p 10 • (X : ℝ[X]) + p 11 • q2 + p 12 • q4 + p 13 • q8) (b := q10 + p 14 • (X : ℝ[X]) + p 15 • q2 + p 16 • q4 + p 17 • q8) (by avail) (by avail)
+  apply useProduct (a := q10 + p 10 • (X : ℝ[X]) + p 11 • q2 + p 12 • q4 + p 13 • q8) (b := q10 + p 14 • (X : ℝ[X]) + p 15 • q2 + p 16 • q4 + p 17 • q8) (by (repeat' first | assumption | apply Submodule.add_mem | apply Submodule.smul_mem)) (by (repeat' first | assumption | apply Submodule.add_mem | apply Submodule.smul_mem))
   intro W5 inc5 held5
   change q20 ∈ W5 at held5
   have mem5_0 : (1 : ℝ[X]) ∈ W5 := inc5 mem4_0
@@ -908,7 +906,7 @@ theorem chart_computes (p : Fin 35 → ℝ) : Computes (inputs ℝ) 6 (readPoly 
   have mem5_3 : q4 ∈ W5 := inc5 mem4_3
   have mem5_4 : q8 ∈ W5 := inc5 mem4_4
   have mem5_5 : q10 ∈ W5 := inc5 held4
-  apply useProduct (a := q10 + p 18 • (X : ℝ[X]) + p 19 • q2 + p 20 • q4 + p 21 • q8) (b := q20 + p 22 • (X : ℝ[X]) + p 23 • q2 + p 24 • q4 + p 25 • q8 + p 26 • q10) (by avail) (by avail)
+  apply useProduct (a := q10 + p 18 • (X : ℝ[X]) + p 19 • q2 + p 20 • q4 + p 21 • q8) (b := q20 + p 22 • (X : ℝ[X]) + p 23 • q2 + p 24 • q4 + p 25 • q8 + p 26 • q10) (by (repeat' first | assumption | apply Submodule.add_mem | apply Submodule.smul_mem)) (by (repeat' first | assumption | apply Submodule.add_mem | apply Submodule.smul_mem))
   intro W6 inc6 held6
   change q30 ∈ W6 at held6
   have mem6_0 : (1 : ℝ[X]) ∈ W6 := inc6 mem5_0
@@ -918,7 +916,7 @@ theorem chart_computes (p : Fin 35 → ℝ) : Computes (inputs ℝ) 6 (readPoly 
   have mem6_4 : q8 ∈ W6 := inc6 mem5_4
   have mem6_5 : q10 ∈ W6 := inc6 mem5_5
   have mem6_6 : q20 ∈ W6 := inc6 held5
-  exact .finish (by avail)
+  exact .finish (by (repeat' first | assumption | apply Submodule.add_mem | apply Submodule.smul_mem))
 
 theorem padd_length (a b : List ℝ) : (padd a b).length = max a.length b.length := by
   induction a generalizing b with
