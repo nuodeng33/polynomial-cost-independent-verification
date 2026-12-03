@@ -642,6 +642,7 @@ theorem inputD_single (i : Fin 34) (j : Fin 33) :
     by_cases h : i = active k <;> simp [h,Pi.single_eq_of_ne hk]
   · simp
 
+set_option backward.isDefEq.respectTransparency false in
 def pGerm (i : Fin 34) : Germ :=
   ⟨fun z => point i + inputD i z, inputD i, by
     simpa only [zero_add] using (hasStrictFDerivAt_const (x := (0 : R33)) ((point i : ℕ) : ℝ)).add
@@ -797,6 +798,7 @@ theorem inp_single (i : Fin 35) (j : Fin 33) :
     by_cases h : i=chosen k <;> simp [h,Pi.single_eq_of_ne hk]
   · simp
 
+set_option backward.isDefEq.respectTransparency false in
 def gp (i : Fin 35) : Germ := ⟨fun z=>origin i+inp i z,inp i, by
   simpa only [zero_add] using (hasStrictFDerivAt_const (x :=(0:R33)) ((origin i:ℕ):ℝ)).add
     (inp i).hasStrictFDerivAt⟩
