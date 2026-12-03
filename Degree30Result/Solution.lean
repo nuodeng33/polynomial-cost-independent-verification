@@ -1025,7 +1025,8 @@ theorem exists_root_of_bounds {n : ℕ} (F : Vec n → Vec n) (y : Vec n)
       _ ≤ K * dist x 0 + a := add_le_add (L x 0 ((mem _).mp hx) h0) H0
       _ ≤ K * r + a := by
         rw [dist_zero_right]
-        exact add_le_add_right (mul_le_mul_of_nonneg_left ((mem _).mp hx) K.coe_nonneg) _
+        have hmul := mul_le_mul_of_nonneg_left ((mem _).mp hx) K.coe_nonneg
+        linarith
       _ ≤ r := by linarith
   have contraction : ContractingWith K (maps.restrict H ball ball) :=
     ⟨hk, LipschitzWith.of_dist_le_mul fun x z => L x z ((mem _).mp x.property) ((mem _).mp z.property)⟩

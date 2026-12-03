@@ -1,9 +1,17 @@
 name: Palomar complete preflight
-on: [workflow_dispatch]
+on:
+  workflow_dispatch:
+    inputs:
+      proof:
+        description: Proof package to verify after local validation
+        type: choice
+        options: [both, mf25, taylor]
+        default: both
 permissions:
   contents: read
 jobs:
   proof0:
+    if: inputs.proof != 'taylor'
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
     with:
       repository: ${{ github.repository }}
@@ -14,6 +22,7 @@ jobs:
       execution_profile: palomar-standard-v1
       options: '{"project_path":"Degree30Result","comparator_config_path":"Degree30Result/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
   proof1:
+    if: inputs.proof != 'mf25'
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
     with:
       repository: ${{ github.repository }}
