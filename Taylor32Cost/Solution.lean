@@ -672,7 +672,9 @@ theorem sampleD_matrix :
   have h := circuit_map (readJet j) (readJet_add j) (readJet_mul j) pGerm (cst i.val)
   have par : readJet j ∘ pGerm = paramJet ℝ j := by
     funext k
-    simp [readJet, pGerm, paramJet, inputD_single]
+    change (⟨(point k : ℝ) + inputD k 0, inputD k (Pi.single j 1)⟩ : Jet ℝ) =
+      ⟨(point k : ℝ), if k = active j then 1 else 0⟩
+    rw [map_zero, add_zero, inputD_single]
   rw [par] at h
   rw [LinearMap.toMatrix'_apply]
   have eu : (fun k : Fin 33 => if k = j then (1 : ℝ) else 0) = Pi.single j 1 := by
@@ -808,12 +810,14 @@ theorem sample_jac (s : Shape) :
   have h := wire_map s (readJet j) (readJet_add j) (readJet_mul j) gp (cst i.val)
   have hp : readJet j ∘ gp = jParam ℝ j := by
     funext k
-    simp [readJet,gp,jParam,inp_single]
+    change (⟨(origin k : ℝ) + inp k 0, inp k (Pi.single j 1)⟩ : Chart.Jet ℝ) =
+      ⟨(origin k : ℝ), if k = chosen j then 1 else 0⟩
+    rw [map_zero, add_zero, inp_single]
   rw [hp] at h
   rw [LinearMap.toMatrix'_apply]
   have eu : (fun k : Fin 33 => if k=j then (1:ℝ) else 0) = Pi.single j 1 := by
     funext k; by_cases hk : k=j <;> simp [hk,Pi.single_apply]
-  rw [eu] at *
+  try rw [eu] at *
   change ((out s i).diff) (Pi.single j 1) = (wire s (jParam ℝ j) ⟨(i.val:ℝ),0⟩).slope
   have ec : readJet j (cst (i.val:ℝ)) = ⟨(i.val:ℝ),0⟩ := rfl
   rw [ec] at h
