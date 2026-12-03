@@ -15,6 +15,7 @@ public import Mathlib.Topology.MetricSpace.Contracting
 public import Mathlib.Topology.Order.IntermediateValue
 
 @[expose] public section
+noncomputable section
 
 
 

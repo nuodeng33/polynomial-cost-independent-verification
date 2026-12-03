@@ -8,6 +8,7 @@ public import Mathlib.Tactic
 public import Mathlib.Topology.MetricSpace.Contracting
 
 @[expose] public section
+noncomputable section
 
 
 

@@ -3,6 +3,7 @@ public import Mathlib.Tactic
 public import Mathlib.RingTheory.Polynomial.Basic
 
 @[expose] public section
+noncomputable section
 namespace MultiplicationBudget
 open Polynomial
 abbrev Space (K : Type*) [Field K] := Submodule K K[X]
