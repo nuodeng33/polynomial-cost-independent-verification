@@ -1,0 +1,19 @@
+name: Taylor32 Palomar full preflight
+on:
+  push:
+    branches: ['palomar/taylor32-preflight-20261217']
+    paths: ['.github/workflows/palomar-taylor32-current-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  taylor32:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: nuodeng33/polynomial-cost-independent-verification
+      commit: ac7c54992ca7c63a8588015295ad4ed204dd8d73
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: taylor320001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"Taylor32Cost","comparator_config_path":"Taylor32Cost/comparator.json","formalization_metadata_path":"Taylor32Cost/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
